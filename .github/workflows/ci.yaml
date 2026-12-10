@@ -1,0 +1,43 @@
+name: Validate and test
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      COMPOSE_PROJECT_NAME: taskflow-ci
+      HOST_PORT: "18080"
+      POSTGRES_VOLUME_NAME: taskflow-ci-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Prepare configuration
+        run: |
+          cp .env.example .env
+          echo "POSTGRES_PASSWORD=$(openssl rand -hex 24)" >> .env
+          docker compose config --quiet
+          docker compose -f compose.yaml -f compose.release.yaml config --format json |
+            python3 -c 'import json,sys; c=json.load(sys.stdin); assert all("build" not in c["services"][s] for s in ("frontend","backend"))'
+          docker volume create "$POSTGRES_VOLUME_NAME"
+      - name: Build and start
+        run: docker compose up -d --build --wait --wait-timeout 240
+      - name: Exercise API and frontend
+        env:
+          BASE_URL: http://127.0.0.1:18080
+        run: python3 scripts/smoke-test.py
+      - name: Container diagnostics
+        if: failure()
+        run: docker compose logs --no-color --tail 80
+      - name: Clean up disposable CI data
+        if: always()
+        run: |
+          docker compose down --volumes
+          docker volume rm "$POSTGRES_VOLUME_NAME" || true

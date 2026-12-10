@@ -1,0 +1,240 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --primary: #6366f1;
+    --background: #0f172a;
+    --surface: #1e293b;
+    --border: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --success: #22c55e;
+    --danger: #ef4444;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 6%;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--primary);
+}
+
+.status {
+    color: var(--success);
+    font-size: 13px;
+}
+
+.container {
+    width: 92%;
+    max-width: 950px;
+    margin: 45px auto;
+    flex: 1;
+}
+
+h1 {
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: var(--muted);
+    margin-bottom: 30px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+}
+
+.card span {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.card h2 {
+    margin-top: 12px;
+    font-size: 32px;
+}
+
+#total {
+    color: var(--primary);
+}
+
+#pending {
+    color: #f59e0b;
+}
+
+#completed {
+    color: var(--success);
+}
+
+#task-form {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: var(--primary);
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 18px;
+    font-size: 14px;
+    background: var(--primary);
+    color: white;
+    transition: 0.2s;
+}
+
+button:hover {
+    opacity: 0.8;
+}
+
+.filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filter {
+    background: var(--surface);
+    color: var(--muted);
+}
+
+.filter.active {
+    background: var(--primary);
+    color: white;
+}
+
+#task-list {
+    list-style: none;
+}
+
+.task {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 18px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+}
+
+.task-title {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.task.done .task-title {
+    text-decoration: line-through;
+    color: var(--muted);
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+.toggle {
+    background: #166534;
+}
+
+.edit {
+    background: #475569;
+}
+
+.delete {
+    background: #991b1b;
+}
+
+.empty {
+    text-align: center;
+    padding: 35px;
+    color: var(--muted);
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 25px;
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+}
+
+@media (max-width: 600px) {
+    .stats {
+        gap: 8px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    .card span {
+        font-size: 11px;
+    }
+
+    #task-form,
+    .task {
+        flex-wrap: wrap;
+    }
+
+    #task-form input {
+        flex-basis: 100%;
+    }
+
+    #task-form button {
+        width: 100%;
+    }
+
+    .filters button {
+        padding: 10px;
+    }
+}

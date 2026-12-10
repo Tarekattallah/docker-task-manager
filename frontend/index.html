@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Docker Project</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">TaskFlow v2</div>
+        <span class="status">● Docker Powered</span>
+    </header>
+
+    <main class="container">
+
+        <h1>My Tasks</h1>
+        <p class="subtitle">Organize your work and stay productive.</p>
+
+        <section class="stats">
+            <div class="card">
+                <span>Total Tasks</span>
+                <h2 id="total">0</h2>
+            </div>
+
+            <div class="card">
+                <span>Pending</span>
+                <h2 id="pending">0</h2>
+            </div>
+
+            <div class="card">
+                <span>Completed</span>
+                <h2 id="completed">0</h2>
+            </div>
+        </section>
+
+        <form id="task-form">
+            <input
+                type="text"
+                id="task-input"
+                placeholder="Enter a new task..."
+                maxlength="200"
+                required
+            >
+            <button type="submit">+ Add Task</button>
+        </form>
+
+        <section class="filters">
+            <button class="filter active" data-filter="all">All Tasks</button>
+            <button class="filter" data-filter="pending">Pending</button>
+            <button class="filter" data-filter="completed">Completed</button>
+        </section>
+
+        <ul id="task-list"></ul>
+
+    </main>
+
+    <footer>
+        Built with Docker, Nginx, Flask, PostgreSQL & Redis
+    </footer>
+
+    <script src="app.js"></script>
+
+</body>
+</html>

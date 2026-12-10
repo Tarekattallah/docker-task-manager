@@ -1,0 +1,9 @@
+# Merge with compose.yaml. !reset removes local builds from registry deployments.
+services:
+  frontend:
+    build: !reset null
+    image: ${DOCKERHUB_USERNAME:?Set DOCKERHUB_USERNAME}/taskflow-frontend:${IMAGE_TAG:-1.0.0}
+
+  backend:
+    build: !reset null
+    image: ${DOCKERHUB_USERNAME:?Set DOCKERHUB_USERNAME}/taskflow-backend:${IMAGE_TAG:-1.0.0}
