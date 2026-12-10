@@ -79,7 +79,7 @@ the first use of an empty volume; changing `.env` does not change an existing DB
 
 ## Run published images
 
-Version `1.0.0` was verified on Docker Hub on December 10, 2026:
+Version `1.0.1` was verified on Docker Hub on December 10, 2026:
 [frontend](https://hub.docker.com/r/altarek0attallah/taskflow-frontend/tags) and
 [backend](https://hub.docker.com/r/altarek0attallah/taskflow-backend/tags).
 
@@ -96,17 +96,17 @@ The release overlay removes local build contexts with `!reset`.
 Keep `backend/init.sql` beside the Compose files; PostgreSQL mounts it during
 first initialization. Registry deployment uses the same persistent volume.
 
-## Build the next release
+## Build a future release
 
-The local changes after `1.0.0` should be published under a new version:
+Version `1.0.1` is already published. For a future change, use a new version, for example:
 
 ```bash
-bash scripts/release.sh build altarek0attallah 1.0.1
+bash scripts/release.sh build altarek0attallah 1.0.2
 # After verification and docker login, this command publishes both app images:
-bash scripts/release.sh push altarek0attallah 1.0.1
+bash scripts/release.sh push altarek0attallah 1.0.2
 ```
 
-Update `IMAGE_TAG=1.0.1` in the deployment's `.env` only after publishing.
+Update the deployment's `IMAGE_TAG` only after publishing that version.
 The script builds for the local machine architecture and does not update `latest`.
 PostgreSQL and Redis use official images and are not republished.
 
@@ -120,7 +120,7 @@ PostgreSQL and Redis use official images and are not republished.
 | POSTGRES_PASSWORD | replace before startup | Database password |
 | CACHE_TTL | 60 | Task-list cache lifetime in seconds |
 | DOCKERHUB_USERNAME | altarek0attallah | Registry namespace |
-| IMAGE_TAG | 1.0.0 | Published app version |
+| IMAGE_TAG | 1.0.1 | Published app version |
 | HOST_PORT | 8080 | Loopback HTTP port |
 | POSTGRES_VOLUME_NAME | taskflow-postgres-data | External database volume |
 
@@ -204,7 +204,7 @@ See the [local release readiness report](docs/RELEASE-READINESS.md) for checks a
 
 CI builds the source and exercises the API/frontend on a disposable database.
 It runs on pushes and pull requests and does not publish images.
-Release 1.0.1 images are built locally; see the readiness report for publication steps.
+Release 1.0.1 images are published on Docker Hub. The initial GitHub Actions build and integration tests passed.
 Portfolio screenshots are optional and have not been added; see [capture suggestions](screenshots/README.md).
 No source license has been selected yet.
 

@@ -2,19 +2,19 @@
 
 الصور المنشورة التي تم التحقق منها يوم 10 ديسمبر 2026:
 
-- [taskflow-frontend:1.0.0](https://hub.docker.com/r/altarek0attallah/taskflow-frontend/tags)
-- [taskflow-backend:1.0.0](https://hub.docker.com/r/altarek0attallah/taskflow-backend/tags)
+- [taskflow-frontend:1.0.1](https://hub.docker.com/r/altarek0attallah/taskflow-frontend/tags)
+- [taskflow-backend:1.0.1](https://hub.docker.com/r/altarek0attallah/taskflow-backend/tags)
 
-التعديلات المحلية الجديدة لم تُنشر بعد. استخدم `1.0.1` لإصدار جديد
-بدل استبدال الصور المنشورة بنفس Tag.
+الإصدار `1.0.1` منشور بالفعل. للتعديلات المستقبلية استخدم Tag جديدًا مثل
+`1.0.2` بدل استبدال الصور المنشورة بنفس Tag.
 
 ## بناء ونشر إصدار
 
 ```bash
-bash scripts/release.sh build altarek0attallah 1.0.1
+bash scripts/release.sh build altarek0attallah 1.0.2
 # راجع نتائج الاختبار قبل أمر النشر
 docker login
-bash scripts/release.sh push altarek0attallah 1.0.1
+bash scripts/release.sh push altarek0attallah 1.0.2
 ```
 
 خطوة build لا تنشر أي شيء. خطوة push تنشر Frontend وBackend فقط.

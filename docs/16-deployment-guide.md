@@ -32,14 +32,12 @@ Compose يعيد إنشاء الخدمات المتغيرة. خذ Backup قبل 
 
 ## إصدار 1.0.1
 
-```bash
-bash scripts/release.sh build altarek0attallah 1.0.1
-# بعد الاختبارات وتسجيل الدخول إلى الحساب الصحيح:
-bash scripts/release.sh push altarek0attallah 1.0.1
-```
+صور Frontend وBackend للإصدار 1.0.1 منشورة بالفعل على حساب
+`altarek0attallah`. اضبط `IMAGE_TAG=1.0.1` في ملف `.env`
+واستخدم أوامر pull وup أعلاه لتحديث بيئة موجودة دون بناء محلي.
 
-لا تنفذ Push إلا عند اختيار نشر الإصدار. صور 1.0.0 موجودة،
-لكنها لا تحتوي التعديلات المحلية الجديدة.
+احتفظ باسم الـVolume وكلمة مرور القاعدة الحاليين. تغيير Tag لا يحتاج
+قاعدة جديدة أو حذف بيانات.
 
 ## GitHub
 
@@ -50,11 +48,11 @@ bash scripts/release.sh push altarek0attallah 1.0.1
 5. اربط عنوانه بـ`git remote add origin REPOSITORY_URL` ثم `git push -u origin main`.
 
 Workflow `.github/workflows/ci.yaml` يبني ويختبر الخدمات ببيانات مؤقتة على GitHub.
-لا ينشر صورًا ولا يحتاج Docker Hub Token؛ التشغيل الفعلي على GitHub ينتظر أول Push.
+لا ينشر صورًا ولا يحتاج Docker Hub Token. التشغيل الأول على GitHub نجح بعد أول Push.
 
 ## حالة التسليم
 
 - إعدادات Source وRegistry، README، وأدلة التعلم موجودة.
-- النشر الجديد وGitHub Push خطوتان منفصلتان عن التجهيز المحلي.
+- صور 1.0.1 منشورة على Docker Hub، والمشروع مرفوع على GitHub.
 - لقطات الشاشة اختيارية ولم تُضف بعد؛ راجع screenshots/README.md.
 - لم يُختر License للمصدر؛ اختره قبل إعادة توزيع الكود بشروط محددة.

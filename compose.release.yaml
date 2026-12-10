@@ -2,8 +2,8 @@
 services:
   frontend:
     build: !reset null
-    image: ${DOCKERHUB_USERNAME:?Set DOCKERHUB_USERNAME}/taskflow-frontend:${IMAGE_TAG:-1.0.0}
+    image: ${DOCKERHUB_USERNAME:?Set DOCKERHUB_USERNAME}/taskflow-frontend:${IMAGE_TAG:-1.0.1}
 
   backend:
     build: !reset null
-    image: ${DOCKERHUB_USERNAME:?Set DOCKERHUB_USERNAME}/taskflow-backend:${IMAGE_TAG:-1.0.0}
+    image: ${DOCKERHUB_USERNAME:?Set DOCKERHUB_USERNAME}/taskflow-backend:${IMAGE_TAG:-1.0.1}
