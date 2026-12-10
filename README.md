@@ -177,7 +177,7 @@ measurements, not reproducible size guarantees or performance benchmarks.
 
 ## Documentation
 
-Arabic practical notes and command references:
+Practical notes in Arabic, with detailed command references in Arabic and English:
 
 - [Environment setup](docs/00-environment-setup.md)
 - [Docker fundamentals](docs/01-docker-fundamentals.md)
@@ -196,7 +196,8 @@ Arabic practical notes and command references:
 - [Interview questions](docs/14-interview-questions.md)
 - [API reference](docs/15-api-documentation.md)
 - [Deployment and GitHub checklist](docs/16-deployment-guide.md)
-- [Command cheat sheet](docs/DOCKER-COMMANDS-CHEAT-SHEET.md)
+- [Detailed Docker command reference — العربية](docs/DOCKER-COMMANDS-CHEAT-SHEET.md)
+- [Detailed Docker command reference — English](docs/DOCKER-COMMANDS-CHEAT-SHEET.en.md)
 
 ## Repository readiness
 
